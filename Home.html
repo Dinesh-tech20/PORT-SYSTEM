@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PortEase Premium</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background:
+                linear-gradient(135deg, #020617, #0f172a, #111827);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .bg1,
+        .bg2 {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .18;
+            z-index: -1;
+        }
+
+        .bg1 {
+            background: #2563eb;
+            top: -100px;
+            left: -100px;
+        }
+
+        .bg2 {
+            background: #fbbf24;
+            bottom: -100px;
+            right: -100px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .left-side {
+            padding: 20px;
+        }
+
+        .left-side h1 {
+            font-size: 85px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .left-side span {
+            color: #fbbf24;
+        }
+
+        .left-side p {
+            margin-top: 25px;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            max-width: 500px;
+        }
+
+        .features {
+            margin-top: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, .05);
+            padding: 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .06);
+            backdrop-filter: blur(10px);
+            transition: .3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            border-color: #3b82f6;
+        }
+
+        .feature h3 {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .feature p {
+            font-size: 13px;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .right-side {
+            background: rgba(15, 23, 42, .8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .5),
+                0 0 30px rgba(59, 130, 246, .15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .right-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #fbbf24, #2563eb);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo h2 {
+            font-size: 55px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #fbbf24;
+        }
+
+        .logo p {
+            margin-top: 10px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .toggle {
+            display: flex;
+            background: #020617;
+            padding: 5px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .toggle button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            color: #94a3b8;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .toggle .active {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: black;
+            box-shadow: 0 10px 20px rgba(251, 191, 36, .25);
+        }
+
+        .form {
+            display: none;
+            animation: fade .4s ease;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-box {
+            margin-bottom: 18px;
+        }
+
+        .input-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .input-box input,
+        textarea {
+            width: 100%;
+            padding: 16px;
+            background: #020617;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 16px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+            transition: .3s;
+        }
+
+        .input-box input:focus,
+        textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, .25);
+        }
+
+        .provider-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .provider {
+            background: #020617;
+            border: 1px solid rgba(255, 255, 255, .08);
+            padding: 16px;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .provider:hover {
+            transform: translateY(-3px);
+            border-color: #3b82f6;
+        }
+
+        .provider.active-provider {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            border-color: #3b82f6;
+        }
+
+        .provider img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .provider p {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .double-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px;
+            background: #020617;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 16px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea {
+            resize: none;
+            margin-top: 18px;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: .3s;
+        }
+
+        .main-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(251, 191, 36, .25);
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .quick-buttons button {
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: #111827;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+            border: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .quick-buttons button:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        .dashboard {
+            display: none;
+            animation: fade .4s ease;
+        }
+
+        .card {
+            background: rgba(17, 24, 39, .8);
+            padding: 22px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, .05);
+            margin-top: 20px;
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+        }
+
+        .tracking {
+            margin-top: 20px;
+            padding: 20px;
+            background: #020617;
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .status {
+            margin-top: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+
+        .logout {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media(max-width:950px) {
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-side {
+                text-align: center;
+            }
+
+            .left-side p {
+                margin: auto;
+                margin-top: 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .left-side h1 {
+                font-size: 55px;
+            }
+
+            .provider-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .double-input {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .right-side {
+                padding: 25px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg1"></div>
+    <div class="bg2"></div>
+
+    <div class="container">
+
+        <!-- LEFT -->
+        <div class="left-side">
+
+            <h1>
+                <span>Port</span>Ease
+            </h1>
+
+            <p>
+                India's smart SIM port platform.
+                Get doorstep SIM conversion service with live tracking, secure request system, and premium telecom
+                experience.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <h3>⚡ Fast Port</h3>
+                    <p>Quick SIM conversion at home.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>📍 Live Tracking</h3>
+                    <p>Track your service agent live.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>🔒 Secure Data</h3>
+                    <p>Encrypted customer information.</p>
+                </div>
+
+                <div class="feature">
+                    <h3>📞 Instant Support</h3>
+                    <p>Direct agent confirmation system.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-side">
+
+            <div class="logo">
+
+                <h2>
+                    <span>Port</span>Ease
+                </h2>
+
+                <p>
+                    Premium SIM Port Dashboard
+                </p>
+
+            </div>
+
+            <div class="toggle">
+
+                <button id="loginTab" class="active">
+
+                    Login
+
+                </button>
+
+                <button id="registerTab">
+
+                    Register
+
+                </button>
+
+            </div>
+
+            <!-- LOGIN -->
+            <div id="loginForm" class="form active">
+
+                <div class="input-box">
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input type="text" id="loginPhone" placeholder="Enter Mobile Number">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input type="password" id="loginPassword" placeholder="Enter Password">
+
+                </div>
+
+                <button class="main-btn" onclick="login()">
+
+                    Login →
+
+                </button>
+
+            </div>
+
+            <!-- REGISTER -->
+            <div id="registerForm" class="form">
+
+                <div class="input-box">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input type="text" id="regName" placeholder="Enter Full Name">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input type="text" id="regPhone" placeholder="9876543210">
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input type="password" id="regPassword" placeholder="Minimum 6 Characters">
+
+                </div>
+
+                <button class="main-btn" onclick="register()">
+
+                    Create Account →
+
+                </button>
+
+            </div>
+
+            <div class="quick-buttons">
+
+                <button onclick="demoLogin()">
+                    👤 Demo User
+                </button>
+
+                <button onclick="alert('Agent Login Coming Soon')">
+                    🚗 Agent
+                </button>
+
+                <button onclick="alert('Admin Login Coming Soon')">
+                    ⚒ Admin
+                </button>
+
+            </div>
+
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="dashboard">
+
+                <div class="card">
+
+                    <h2>
+                        SIM Port Request
+                    </h2>
+
+                    <div class="input-box">
+
+                        <input type="text" id="fullName" placeholder="Full Name">
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <input type="text" id="phone" placeholder="Mobile Number">
+
+                    </div>
+
+                    <label style="margin-bottom:10px;display:block;color:#cbd5e1;">
+                        Choose Current SIM
+                    </label>
+
+                    <div class="provider-grid">
+
+                        <div class="provider" onclick="selectProvider(this,'Jio')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Reliance_Jio_Logo.svg">
+                            <p>Jio</p>
+                        </div>
+
+                        <div class="provider" onclick="selectProvider(this,'Airtel')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Bharti_Airtel_Logo.svg">
+                            <p>Airtel</p>
+                        </div>
+
+                        <div class="provider" onclick="selectProvider(this,'Vi')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Vi_logo.svg">
+                            <p>Vi</p>
+                        </div>
+
+                        <div class="provider" onclick="selectProvider(this,'BSNL')">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/BSNL_Logo.svg">
+                            <p>BSNL</p>
+                        </div>
+
+                    </div>
+
+                    <div class="double-input">
+
+                        <select id="currentSim">
+                            <option value="">Current SIM</option>
+                            <option>Jio</option>
+                            <option>Airtel</option>
+                            <option>Vi</option>
+                            <option>BSNL</option>
+                        </select>
+
+                        <select id="portTo">
+                            <option value="">Port To</option>
+                            <option>Jio</option>
+                            <option>Airtel</option>
+                            <option>Vi</option>
+                            <option>BSNL</option>
+                        </select>
+
+                    </div>
+
+                    <textarea id="address" rows="5" placeholder="Enter Full Address"></textarea>
+
+                    <button class="main-btn" onclick="submitRequest()">
+
+                        Submit Request
+
+                    </button>
+
+                    <div id="trackingBox" class="tracking hidden">
+
+                        <h3>
+                            Live Tracking
+                        </h3>
+
+                        <div id="trackingStatus" class="status">
+
+                            Waiting...
+
+                        </div>
+
+                    </div>
+
+                    <button class="main-btn logout" onclick="logout()">
+
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script>
+
+            const loginTab = document.getElementById("loginTab");
+            const registerTab = document.getElementById("registerTab");
+
+            const loginForm = document.getElementById("loginForm");
+            const registerForm = document.getElementById("registerForm");
+
+            loginTab.onclick = () => {
+
+                loginTab.classList.add("active");
+                registerTab.classList.remove("active");
+
+                loginForm.classList.add("active");
+                registerForm.classList.remove("active");
+
+            };
+
+            registerTab.onclick = () => {
+
+                registerTab.classList.add("active");
+                loginTab.classList.remove("active");
+
+                registerForm.classList.add("active");
+                loginForm.classList.remove("active");
+
+            };
+
+            function register() {
+
+                const name = document.getElementById("regName").value;
+                const phone = document.getElementById("regPhone").value;
+                const password = document.getElementById("regPassword").value;
+
+                const phoneRegex = /^[6-9]\d{9}$/;
+
+                if (name.trim() === "") {
+                    alert("Enter Name");
+                    return;
+                }
+
+                if (!phoneRegex.test(phone)) {
+                    alert("Invalid Mobile Number");
+                    return;
+                }
+
+                if (password.length < 6) {
+                    alert("Password Minimum 6 Characters");
+                    return;
+                }
+
+                localStorage.setItem(
+                    "porteaseUser",
+                    JSON.stringify({
+                        name,
+                        phone,
+                        password
+                    })
+                );
+
+                alert("Account Created Successfully");
+
+                loginTab.click();
+
+            }
+
+            function login() {
+
+                const phone = document.getElementById("loginPhone").value;
+                const password = document.getElementById("loginPassword").value;
+
+                const user = JSON.parse(
+                    localStorage.getItem("porteaseUser")
+                );
+
+                if (!user) {
+                    alert("Please Register First");
+                    return;
+                }
+
+                if (
+                    user.phone === phone &&
+                    user.password === password
+                ) {
+
+                    openDashboard(user.name);
+
+                } else {
+
+                    alert("Invalid Login");
+
+                }
+
+            }
+
+            function demoLogin() {
+
+                openDashboard("Demo User");
+
+            }
+
+            function openDashboard(name) {
+
+                document.querySelector(".toggle")
+                    .style.display = "none";
+
+                loginForm.style.display = "none";
+                registerForm.style.display = "none";
+
+                document.querySelector(".quick-buttons")
+                    .style.display = "none";
+
+                document.getElementById("dashboard")
+                    .style.display = "block";
+
+                document.getElementById("fullName").value = name;
+
+            }
+
+            function selectProvider(el, name) {
+
+                document.querySelectorAll(".provider")
+                    .forEach(p => {
+
+                        p.classList.remove("active-provider");
+
+                    });
+
+                el.classList.add("active-provider");
+
+                document.getElementById("currentSim").value = name;
+
+            }
+
+            function submitRequest() {
+
+                const name = document.getElementById("fullName").value;
+
+                const phone = document.getElementById("phone").value;
+
+                const currentSim = document.getElementById("currentSim").value;
+
+                const portTo = document.getElementById("portTo").value;
+
+                const address = document.getElementById("address").value;
+
+                const phoneRegex = /^[6-9]\d{9}$/;
+
+                if (name.trim() === "") {
+                    alert("Enter Full Name");
+                    return;
+                }
+
+                if (!phoneRegex.test(phone)) {
+                    alert("Invalid Mobile Number");
+                    return;
+                }
+
+                if (currentSim === portTo) {
+                    alert("Both SIM Cannot Be Same");
+                    return;
+                }
+
+                if (address.length < 10) {
+                    alert("Enter Complete Address");
+                    return;
+                }
+
+                alert(
+                    "Request Submitted Successfully"
+                );
+
+                document.getElementById("trackingBox")
+                    .classList.remove("hidden");
+
+                const tracking =
+                    document.getElementById("trackingStatus");
+
+                tracking.innerText = "Request Submitted";
+
+                setTimeout(() => {
+                    tracking.innerText = "Agent Assigned";
+                }, 2000);
+
+                setTimeout(() => {
+                    tracking.innerText = "Agent On The Way";
+                }, 4000);
+
+                setTimeout(() => {
+                    tracking.innerText = "Port Process Started";
+                }, 6000);
+
+                setTimeout(() => {
+                    tracking.innerText = "Port Completed";
+                }, 8000);
+
+            }
+
+            function logout() {
+
+                location.reload();
+
+            }
+
+        </script>
+
+</body>
+
+</html>
